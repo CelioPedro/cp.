@@ -54,6 +54,7 @@ export function initWork() {
       el, title, shade, split,
       inner: q(".wk-card-in"), frame: q(".wk-frame"), info: q(".wk-info"), media: q(".wk-media"), par: q(".wk-par"),
       dims: Array.from(el.querySelectorAll(".wk-dims b")),
+      loop: q(".wk-loop"),
       chars: env.reduced ? [] : split.chars,
       rest: Array.from(el.querySelectorAll(".wk-n, .wk-spec, .wk-desc, .wk-ctas, .wk-tag")),
       shown: false, hover: false, tl: null, lastF: -1,
@@ -94,6 +95,20 @@ export function initWork() {
   };
   cards.forEach(hide);
 
+  // the mockup loop: loaded the first time its card arrives, playing only while the card is in view and uncovered
+  const small = matchMedia("(max-width: 900px)").matches || navigator.connection?.saveData;
+  const playLoop = (c, on) => {
+    const v = c.loop;
+    if (!v || env.reduced) return;
+    if (on) {
+      if (!v.src) {
+        v.src = (small && v.dataset.srcSm) || v.dataset.src;
+        v.addEventListener("playing", () => v.classList.add("is-on"), { once: true });
+      }
+      if (v.paused) v.play().catch(() => {});
+    } else if (!v.paused) v.pause();
+  };
+
   // where each card's hold starts on the page
   let tops = [], h = innerHeight;
   const measure = () => {
@@ -123,6 +138,7 @@ export function initWork() {
       const enter = clamp01((y - (at - h)) / h);
       const covered = i < n - 1 ? clamp01((y - (next - h)) / h) : 0;
       const active = y > at - h && y < next;
+      playLoop(c, active && covered < 0.9);
       if (!active && !c.hover) {
         if (c.shown && y < at - h * 0.6) (c.shown = false), hide(c);
         if (c.lastF !== 0 && y <= at - h && !env.reduced) cover(c, 0);
