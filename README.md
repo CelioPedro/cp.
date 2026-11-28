@@ -33,7 +33,7 @@ A intro toca uma vez por sessão do navegador. Para vê-la de novo, use o botão
 
 ## Créditos e licenças
 
-- **Busto:** silhueta gerada a partir de uma foto do Unsplash (https://unsplash.com/photos/YmaaUNbHHtw), licença Unsplash: uso comercial permitido, sem atribuição obrigatória. Só o contorno é usado.
+- **Busto:** silhueta gerada a partir de uma imagem licenciada do Designi (licença do Célio). Só a cabeça e o pescoço vêm da foto, e só o contorno; os ombros são desenhados.
 - **Projetos:** mockups e ícones do README do perfil do Célio no GitHub.
 - **Logos do anel:** Simple Icons (CC0). As marcas pertencem aos seus donos. O Java usa o símbolo do OpenJDK.
 - **Fontes:** Satoshi (Fontshare, licença gratuita) e JetBrains Mono (OFL).
