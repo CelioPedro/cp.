@@ -110,6 +110,10 @@
   top: 0;
   height: calc(100 * var(--vh));
 }
+/* the hold: a card stays alone on screen for this much scroll before the next one rises over it */
+.wk-item + .wk-item {
+  margin-top: calc(55 * var(--vh));
+}
 .wk-card {
   height: 100%;
 }

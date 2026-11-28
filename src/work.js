@@ -116,8 +116,10 @@ export function initWork() {
   const measure = () => {
     const top = pageTop(stack);
     h = cards[0] ? cards[0].el.offsetHeight : innerHeight;
-    tops = cards.map((_, i) => top + i * h);
-    tops.push(top + (n - 1) * h + h + h * 0.35);
+    // each card holds the screen alone for `gap` before the next one starts rising over it
+    const gap = cards[1] ? parseFloat(getComputedStyle(cards[1].el).marginTop) || 0 : 0;
+    tops = cards.map((_, i) => top + i * (h + gap));
+    tops.push(top + (n - 1) * (h + gap) + h + h * 0.35);
     lastY = -1;
   };
   let lastY = -1;
