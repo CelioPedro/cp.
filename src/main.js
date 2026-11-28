@@ -4,13 +4,14 @@ import "./fonts.css";
 import "./hero.css";
 import "./intro.css";
 import "./work.css";
-import "./placeholder.css";
+import "./sections.css";
 import { env, startScroll, lockScroll, scrollToY, ScrollTrigger } from "./core.js";
 import { startHud, measureChapters } from "./hud.js";
 import { playIntro } from "./intro.js";
 import { initSound } from "./sound.js";
 import { trueFocus, letterSwap, magnetic, buttonFill, cursor, navLinks, navAutoHide } from "./ui.js";
 import { initWork } from "./work.js";
+import { initSections } from "./sections.js";
 
 const root = document.documentElement;
 const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r()));
@@ -55,6 +56,11 @@ async function boot() {
     initWork();
   } catch (e) {
     console.error("[work]", e);
+  }
+  try {
+    initSections();
+  } catch (e) {
+    console.error("[sections]", e);
   }
   document.querySelectorAll("[data-truefocus]").forEach((el) => trueFocus(el, { pause: el.classList.contains("hero-sub") ? 1.3 : 1 }));
   letterSwap();
