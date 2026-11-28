@@ -5,11 +5,12 @@ import { setHudLight, setChapterOverride } from "../hud.js";
 import { sound } from "../sound.js";
 import { Stage } from "./stage.js";
 
-const SIL_ASPECT = 2418 / 2402, HEAD_X = 0.578;
+// HEAD_X: head centre as a fraction of the picture width; HEAD_K: requested head width / plane width
+const SIL_ASPECT = 2418 / 2402, HEAD_X = 0.558, HEAD_K = 0.456;
 // a silhouette box from where its head should sit: horizontal centre (fraction of width), top, and width
 function silBox(st, cx, top, w) {
   const asp = st.W / st.H;
-  const a = w / 0.56, planeH = a / SIL_ASPECT;
+  const a = w / HEAD_K, planeH = a / SIL_ASPECT;
   return { x: ((cx - 0.5) * asp - HEAD_X * a + 0.0496 * a) / asp + 0.5, top, h: planeH * 0.8335 };
 }
 
