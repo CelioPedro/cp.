@@ -103,6 +103,8 @@ export function initWork() {
     if (on) {
       if (!v.src) {
         v.src = (small && v.dataset.srcSm) || v.dataset.src;
+        // start on the frame the still shows, so the fade from still to video has no jump
+        v.addEventListener("loadedmetadata", () => (v.currentTime = parseFloat(v.dataset.start) || 0), { once: true });
         v.addEventListener("playing", () => v.classList.add("is-on"), { once: true });
       }
       if (v.paused) v.play().catch(() => {});
