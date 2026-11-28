@@ -1,0 +1,23 @@
+/* The code intro: the intro layer is see-through (the HELLO act draws its own backdrop, the stage plays the second
+   act underneath), only its Skip control takes the pointer, and the nav waits until the hand-over. */
+html.intro-run .intro-film {
+  background: transparent;
+  pointer-events: none;
+}
+html.intro-run .intro-film-ui,
+html.intro-run .intro-film-ui button {
+  pointer-events: auto;
+}
+html.intro-run .nav,
+html.intro-run .hero-ui {
+  opacity: 0;
+  pointer-events: none;
+}
+/* the HELLO act sits above the stage but below the HUD frame and the Skip control */
+html.intro-hello-on .intro {
+  z-index: 44;
+}
+/* the HELLO act's light side (the base rule above would otherwise keep it dark) */
+html.intro-hello-on .intro.is-light {
+  background: var(--canvas);
+}
