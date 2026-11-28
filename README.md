@@ -25,11 +25,12 @@ A intro toca uma vez por sessão do navegador. Para vê-la de novo, use o botão
 | `src/stage/director.js` | Textos do hero (`FIRST`, `LAST`), velocidade do anel (`RING_SPEED`) |
 | `src/stage/stage.js` | Cards do anel (`RING`, até 12) |
 | `src/work.js`, `src/work.css` | Seção 04 · Selected work: cards empilhados, revelação na rolagem, inclinação no hover |
-| `src/sections.js`, `src/sections.css` | Seções 05–08: manifesto (preenche palavra por palavra), services, about (retrato em linhas de varredura, faixa de stacks) e contact com rodapé |
+| `src/sections.js`, `src/sections.css` | Seções 05–08: manifesto (preenche palavra por palavra), services, about (retrato do Célio em caracteres ASCII, faixa de stacks) e contact com rodapé |
 | `src/ui.js` | Cursor, foco nos subtítulos, troca de letras, botões magnéticos, menu que se esconde |
 | `src/hero.css`, `src/intro.css` | Estilos |
 | `public/work/` | Mockups dos projetos (imagem parada e loop em vídeo) e ícones |
 | `studio/` | Estúdio que gera esses mockups em 3D a partir dos sites no ar (veja `studio/README.md`) |
+| `public/about/portrait.png` | Foto do Célio recortada e em tons de cinza, que o site desenha em caracteres (gerada por `studio/portrait.py`) |
 | `public/stage/` | Busto: `sil-alpha.png` (recorte) e `sil-sdf.png` (campo de distância usado pela cena) |
 
 ## Créditos e licenças
