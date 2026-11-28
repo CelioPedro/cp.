@@ -119,6 +119,7 @@
 }
 .wk-card-in {
   position: relative;
+  box-sizing: border-box; /* the padding sits inside the screen height, so the content centres on screen */
   height: 100%;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
