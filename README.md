@@ -28,13 +28,14 @@ A intro toca uma vez por sessão do navegador. Para vê-la de novo, use o botão
 | `src/sections.js`, `src/sections.css` | Seções 05–08: manifesto (preenche palavra por palavra), services, about (retrato em linhas de varredura, faixa de stacks) e contact com rodapé |
 | `src/ui.js` | Cursor, foco nos subtítulos, troca de letras, botões magnéticos, menu que se esconde |
 | `src/hero.css`, `src/intro.css` | Estilos |
-| `public/work/` | Mockups (recortados no laptop) e ícones dos projetos |
+| `public/work/` | Mockups dos projetos (imagem parada e loop em vídeo) e ícones |
+| `studio/` | Estúdio que gera esses mockups em 3D a partir dos sites no ar (veja `studio/README.md`) |
 | `public/stage/` | Busto: `sil-alpha.png` (recorte) e `sil-sdf.png` (campo de distância usado pela cena) |
 
 ## Créditos e licenças
 
 - **Busto:** silhueta gerada a partir de uma imagem licenciada do Designi (licença do Célio). Só a cabeça e o pescoço vêm da foto, e só o contorno; os ombros são desenhados.
-- **Projetos:** mockups e ícones do README do perfil do Célio no GitHub.
+- **Projetos:** mockups gerados pelo `studio/` a partir das telas dos próprios sites; ícones do README do perfil do Célio no GitHub.
 - **Logos do anel:** Simple Icons (CC0). As marcas pertencem aos seus donos. O Java usa o símbolo do OpenJDK.
 - **Fontes:** Satoshi (Fontshare, licença gratuita) e JetBrains Mono (OFL).
 - **Ainda derivado da referência:** a estrutura, a coreografia e boa parte do código e dos estilos do hero. Vale reescrever ou adaptar mais antes de publicar.
