@@ -1,23 +1,12 @@
-/* stand-in for the sections that are not cloned yet. It enters like the reference's work section: it slides up over
-   the last screen of the hero run (margin-top −100vh), with the same shadow and hairline. */
+/* stand-in for the sections that are not built yet (manifesto, services, about, contact) */
 .chapter--next {
   position: relative;
   z-index: 3;
-  margin-top: calc(-100 * var(--vh));
   min-height: calc(100 * var(--vh));
   display: grid;
   place-items: center;
   background: var(--night-edge);
-  box-shadow: 0 -30px 60px #05050573;
-}
-.chapter--next:before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 1px;
-  background: #ededed4d;
+  border-top: 1px solid var(--line);
 }
 .next-placeholder {
   color: var(--hud-fg);

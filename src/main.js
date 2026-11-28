@@ -3,12 +3,14 @@
 import "./fonts.css";
 import "./hero.css";
 import "./intro.css";
+import "./work.css";
 import "./placeholder.css";
 import { env, startScroll, lockScroll, scrollToY, ScrollTrigger } from "./core.js";
 import { startHud, measureChapters } from "./hud.js";
 import { playIntro } from "./intro.js";
 import { initSound } from "./sound.js";
 import { trueFocus, letterSwap, magnetic, buttonFill, cursor, navLinks, navAutoHide } from "./ui.js";
+import { initWork } from "./work.js";
 
 const root = document.documentElement;
 const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r()));
@@ -48,6 +50,12 @@ async function boot() {
   // a beat before the text effects start, so the focus brackets keep the reference's rhythm
   await new Promise((r) => setTimeout(r, 50));
   for (let i = 0; i < 8; i++) await yieldTask();
+  // sections below the hero (their text splits need the final fonts)
+  try {
+    initWork();
+  } catch (e) {
+    console.error("[work]", e);
+  }
   document.querySelectorAll("[data-truefocus]").forEach((el) => trueFocus(el, { pause: el.classList.contains("hero-sub") ? 1.3 : 1 }));
   letterSwap();
   magnetic();

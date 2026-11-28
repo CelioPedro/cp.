@@ -1,0 +1,363 @@
+/* 04 — Selected work. The panel slides up over the end of the hero; below its header the project cards stack:
+   each card holds the screen while the next one rises over it. */
+.chapter--work {
+  position: relative;
+  z-index: 3;
+  margin-top: calc(-100 * var(--vh));
+  background: var(--night-edge);
+  box-shadow: 0 -30px 60px #05050573;
+}
+.chapter--work::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: #ededed4d;
+}
+
+/* header */
+.work-head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(22px, 3vh, 40px) 1.2vw;
+  align-items: end;
+  padding: calc(var(--frame) + clamp(90px, 12vh, 150px)) var(--m) clamp(36px, 6vh, 80px);
+}
+.eyebrow {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--fg-2);
+  font-size: var(--t-label);
+}
+.eyebrow span {
+  color: var(--canvas);
+}
+.eyebrow span::after {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  margin-left: 12px;
+  vertical-align: middle;
+  background: var(--line);
+}
+.sec-title {
+  grid-column: 1 / span 9;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(54px, 9.6vw, 196px);
+  line-height: 0.84;
+  letter-spacing: -0.04em;
+}
+.sec-title .sq {
+  width: 0.13em;
+  height: 0.13em;
+  margin-left: 0.05em;
+}
+.split-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.2em 0 0.06em;
+  margin: -0.2em 0 -0.06em;
+}
+.split-ch {
+  display: inline-block;
+  will-change: transform;
+}
+.work-intro {
+  grid-column: 10 / span 3;
+  max-width: 28ch;
+  padding-bottom: 0.6em;
+  font-size: clamp(15px, 1.12vw, 20px);
+  line-height: 1.4;
+  color: #edededb3;
+}
+.work-index {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: clamp(10px, 3vh, 34px);
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: var(--t-label);
+  white-space: nowrap;
+}
+.work-index a {
+  display: inline-flex;
+  gap: 12px;
+  color: var(--fg-2);
+  transition: color 0.3s;
+}
+.work-index a:hover {
+  color: var(--canvas);
+}
+.work-index span {
+  color: var(--mute-2);
+}
+.work-index b {
+  font-weight: 500;
+}
+
+/* the stack */
+.wk-stack {
+  position: relative;
+}
+.wk-item {
+  position: sticky;
+  top: 0;
+  height: calc(100 * var(--vh));
+}
+.wk-card {
+  height: 100%;
+}
+.wk-card-in {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1.2vw;
+  align-items: center;
+  padding: calc(var(--frame) + clamp(76px, 9vh, 110px)) var(--m) calc(var(--frame) + clamp(64px, 8vh, 96px));
+  background: #0d0d0d;
+  border-top: 1px solid rgba(237, 237, 237, 0.16);
+  transform-origin: 50% 0%;
+  will-change: transform;
+}
+.wk-frame {
+  position: relative;
+  display: block;
+  grid-row: 1;
+  grid-column: 5 / span 8;
+  width: 100%;
+  height: min(calc(70 * var(--vh)), 46vw);
+  will-change: transform;
+}
+.wk-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #f4f4f4;
+}
+.wk-par {
+  position: absolute;
+  inset: -7% 0;
+  will-change: transform;
+}
+.wk-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.wk-tag {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  font-size: var(--t-label);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--mute-2);
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+.wk-item.is-hover .wk-tag {
+  color: var(--canvas);
+}
+/* hover: a design-tool selection frame with live dimensions */
+.wk-sel {
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--canvas);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.02);
+  transition:
+    opacity 0.25s,
+    transform 0.6s var(--ease);
+}
+.wk-item.is-hover .wk-sel {
+  opacity: 1;
+  transform: none;
+}
+.wk-sel .hd {
+  background: var(--night-edge);
+  border-color: var(--canvas);
+}
+.wk-dims {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 10px);
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: var(--t-label);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.wk-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: #020202;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* info column */
+.wk-info {
+  grid-row: 1;
+  grid-column: 1 / span 4;
+  min-width: 0;
+  display: grid;
+  gap: clamp(14px, 2vh, 24px);
+  align-content: center;
+  padding-right: 1.6vw;
+}
+.wk-item:nth-child(even) .wk-frame {
+  grid-column: 1 / span 8;
+}
+.wk-item:nth-child(even) .wk-info {
+  grid-column: 9 / span 4;
+  padding: 0 0 0 1.6vw;
+}
+.wk-n {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--t-label);
+  color: var(--mute-2);
+}
+.wk-n span {
+  color: var(--canvas);
+}
+.wk-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  /* the project's own icon, as an app tile */
+  border-radius: 7px;
+  background: #000;
+  outline: 1px solid var(--line);
+  margin-right: 4px;
+}
+.wk-title {
+  position: relative;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(44px, 5.4vw, 112px);
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.wk-word {
+  display: inline-block;
+  /* never break inside a word: a long name shrinks to fit instead (work.js) */
+  white-space: nowrap;
+  overflow: hidden;
+  vertical-align: top;
+  /* room above the cap height so accents (Ó, É) are not cut by the reveal mask */
+  padding: 0.2em 0 0.08em;
+  margin: -0.2em 0 -0.08em;
+}
+.wk-ch {
+  display: inline-block;
+  will-change: transform;
+}
+.wk-spec {
+  display: grid;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: var(--t-label);
+}
+.wk-spec div {
+  display: grid;
+  grid-template-columns: 7.5em 1fr;
+  gap: 12px;
+}
+.wk-spec dt {
+  color: var(--mute-2);
+}
+.wk-spec dd {
+  margin: 0;
+  color: var(--fg-2);
+}
+.wk-note {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  color: var(--canvas);
+}
+.wk-desc {
+  max-width: 40ch;
+  font-size: clamp(15px, 1.05vw, 18px);
+  line-height: 1.45;
+  color: #edededb3;
+}
+.wk-ctas {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.wk-cta {
+  color: var(--canvas);
+}
+.wk-repo {
+  font-size: var(--t-label);
+  color: var(--fg-2);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+  transition:
+    color 0.3s,
+    border-color 0.3s;
+}
+.wk-repo:hover {
+  color: var(--canvas);
+  border-color: var(--canvas);
+}
+
+/* phones and narrow tablets: media on top, text below, no side switching */
+@media (max-width: 900px) {
+  .work-intro {
+    grid-column: 1 / -1;
+  }
+  .sec-title {
+    grid-column: 1 / -1;
+  }
+  .work-index {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .wk-card-in,
+  .wk-item:nth-child(even) .wk-card-in {
+    align-content: center;
+    row-gap: 28px;
+  }
+  .wk-frame,
+  .wk-item:nth-child(even) .wk-frame {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    height: min(calc(42 * var(--vh)), 70vw);
+  }
+  .wk-info,
+  .wk-item:nth-child(even) .wk-info {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    padding: 0;
+  }
+  .wk-desc {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wk-sel {
+    transition: none;
+  }
+}
