@@ -1,47 +1,54 @@
-// Records each project's live site as it scrolls, at a desktop and a phone viewport: a sequence of viewport frames
-// (JPEG) that the mockup studio plays on the device screens. Output: .reanimate/studio/<slug>/<device>/0000.jpg …
-// Run: bun studio/capture.ts [slug]   (needs Playwright; PW_MODULE can point at an install, see studio/README.md)
-import { mkdirSync, rmSync } from "node:fs";
+// Records each project's live site from the moment it loads: the intro plays, then the page scrolls smoothly.
+// The page runs on a virtual clock (reanimate's capture.ts): time only moves when a frame is taken, so every frame is
+// exact at 30 fps, nothing is dropped and WebGL intros look as they do live. One run per site and viewport:
+//   .reanimate/studio/<slug>/<desktop|phone>/0000.jpg …
+// Run: bun studio/capture.ts [slug] [desktop|phone]   (REANIMATE: path to reanimate's scripts/, see studio/README.md)
+import { mkdirSync, readdirSync, rmSync, renameSync } from "node:fs";
 import { join } from "node:path";
+import { spawnSync } from "node:child_process";
+import { homedir } from "node:os";
 
-const PW = process.env.PW_MODULE || "playwright";
-const { chromium } = await import(PW);
+const SKILL = process.env.REANIMATE || join(homedir(), ".claude", "skills", "reanimate", "scripts");
+const FFMPEG = process.env.FFMPEG || join(SKILL, "node_modules", "ffmpeg-static", process.platform === "win32" ? "ffmpeg.exe" : "ffmpeg");
 
+// intro: how long the page plays before it scrolls; scroll: how long the scroll takes; depth: in viewport heights
 export const SITES = [
-  { slug: "pirate", url: "https://www.thepiratemax.com.br/" },
-  { slug: "hipocrates", url: "https://celiopedro.github.io/Hip-crates/" },
-  { slug: "stickmind", url: "https://celiopedro.github.io/FrontStickMind/" },
+  { slug: "pirate", url: "https://www.thepiratemax.com.br/", intro: 1800, scroll: 7200, depth: 2.6 },
+  { slug: "hipocrates", url: "https://celiopedro.github.io/Hip-crates/", intro: 4200, scroll: 4800, depth: 2.2 },
+  { slug: "stickmind", url: "https://celiopedro.github.io/FrontStickMind/", intro: 4600, scroll: 4400, depth: 2.4 },
 ];
-const DEVICES = {
-  desktop: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, isMobile: false },
-  phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
-};
-const FRAMES = Number(process.env.FRAMES || 96); // frames on the way down; the loop plays them down and back up
-const DEPTH = Number(process.env.DEPTH || 2.4); // how far to scroll, in viewport heights
+const VIEWPORTS = { desktop: { size: "1440x900", scale: 1 }, phone: { size: "390x844", scale: 2 } };
+export const SECONDS = 10, FPS = 30;
 const OUT = join(import.meta.dir, "..", ".reanimate", "studio");
 
-const only = process.argv[2];
-const browser = await chromium.launch({ args: ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist"] });
-for (const site of SITES.filter((s) => !only || s.slug === only)) {
-  for (const [name, dev] of Object.entries(DEVICES)) {
-    const dir = join(OUT, site.slug, name);
+// runs inside the page on its own (virtual) clock: wait out the intro, then glide down with an ease in-out
+const scroller = (intro: number, dur: number, depth: number) => `(() => {
+  const t0 = performance.now();
+  const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+  const max = () => Math.min(document.documentElement.scrollHeight - innerHeight, innerHeight * ${depth});
+  const step = () => {
+    const t = performance.now() - t0;
+    if (t > ${intro}) window.scrollTo(0, Math.round(ease(Math.min(1, (t - ${intro}) / ${dur})) * max()));
+    if (t < ${intro + dur + 200}) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+})()`;
+
+const [onlySlug, onlyDev] = process.argv.slice(2);
+for (const site of SITES.filter((s) => !onlySlug || s.slug === onlySlug)) {
+  for (const [dev, vp] of Object.entries(VIEWPORTS).filter(([d]) => !onlyDev || d === onlyDev)) {
+    const dir = join(OUT, site.slug, dev), tmp = join(OUT, "_cap");
+    rmSync(tmp, { recursive: true, force: true });
+    const r = spawnSync(process.execPath, [join(SKILL, "capture.ts"), "--url", site.url, "--out", tmp, "--viewport", vp.size, "--scale", String(vp.scale),
+      "--clock", "virtual", "--gpu", "hardware", "--trigger", "none", "--wait-before", "0", "--pre-roll", "0",
+      "--pre-js", scroller(site.intro, site.scroll, site.depth), "--duration", String(SECONDS * 1000), "--fps", String(FPS)], { stdio: "inherit" });
+    if (r.status !== 0) throw new Error(`capture failed: ${site.slug} ${dev}`);
+    // PNG frames → JPEG, numbered from 0
     rmSync(dir, { recursive: true, force: true });
     mkdirSync(dir, { recursive: true });
-    const ctx = await browser.newContext({ ...dev, reducedMotion: "no-preference", colorScheme: "dark" });
-    const page = await ctx.newPage();
-    await page.goto(site.url, { waitUntil: "networkidle", timeout: 60000 }).catch(() => {});
-    await page.waitForTimeout(3500); // intros, fonts, WebGL warm-up
-    const max = await page.evaluate((d) => Math.min(document.documentElement.scrollHeight - innerHeight, innerHeight * d), DEPTH);
-    for (let i = 0; i < FRAMES; i++) {
-      const k = i / (FRAMES - 1);
-      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; // ease in-out over the whole move
-      await page.mouse.wheel(0, 0);
-      await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), Math.round(e * max));
-      await page.waitForTimeout(90);
-      await page.screenshot({ path: join(dir, `${String(i).padStart(4, "0")}.jpg`), type: "jpeg", quality: 86 });
-    }
-    console.log(site.slug, name, "max", max, "frames", FRAMES);
-    await ctx.close();
+    const f = spawnSync(FFMPEG, ["-hide_banner", "-loglevel", "error", "-i", join(tmp, "frames", "%04d.png"), "-start_number", "0", "-q:v", "2", join(dir, "%04d.jpg")]);
+    if (f.status !== 0) throw new Error(String(f.stderr));
+    console.log(site.slug, dev, readdirSync(dir).length, "frames");
+    rmSync(tmp, { recursive: true, force: true });
   }
 }
-await browser.close();

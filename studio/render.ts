@@ -11,10 +11,9 @@ const { chromium } = await import(PW);
 
 const BASE = process.env.STUDIO_URL || "http://localhost:5173/studio/";
 const SLUGS = ["pirate", "hipocrates", "stickmind"];
-// first usable captured frame per project (Stick Mind types its headline in after load)
-const FROM: Record<string, number> = { stickmind: 22 };
-const SECONDS = 8, FPS = 30;
-const STILL_T = Number(process.env.STILL_T || 0); // loop phase used for the still (0 = top of the page)
+const FPS = 30, WRAP = 0.06; // WRAP: the studio's dissolve from the last recorded frame back to the first
+// loop phase used for each still: a moment where the intro has finished and the page looks its best
+const STILL_T: Record<string, number> = { pirate: 0.12, hipocrates: 0.4, stickmind: 0.88 };
 const ROOT = join(import.meta.dir, "..");
 const OUT = join(ROOT, "public", "work");
 const TMP = join(ROOT, ".reanimate", "studio", "_render");
@@ -29,7 +28,8 @@ for (const slug of SLUGS.filter((s) => !process.argv[2] || s === process.argv[2]
   const frames = readdirSync(join(ROOT, ".reanimate", "studio", slug, "desktop")).length;
   const shot = async (w: number, h: number, ts: number[], dir: string) => {
     const page = await browser.newPage({ viewport: { width: w, height: h } });
-    await page.goto(`${BASE}?slug=${slug}&w=${w}&h=${h}&frames=${frames}&from=${FROM[slug] || 0}`);
+    await page.goto(`${BASE}?slug=${slug}&w=${w}&h=${h}&frames=${frames}`);
+    await page.waitForFunction(() => (window as any).studio, null, { timeout: 180000 }); // the device models load first
     await page.evaluate(() => (window as any).studio.ready);
     for (let i = 0; i < ts.length; i++) {
       await page.evaluate((t) => (window as any).studio.render(t), ts[i]);
@@ -42,18 +42,19 @@ for (const slug of SLUGS.filter((s) => !process.argv[2] || s === process.argv[2]
   mkdirSync(join(TMP, "loop"), { recursive: true });
 
   // still: 1800 × 1333 (the card's 1.35:1), plus a 960 copy
-  await shot(1800, 1334, [STILL_T], join(TMP, "still"));
+  await shot(1800, 1334, [STILL_T[slug] ?? 0.3], join(TMP, "still"));
   ff(["-i", join(TMP, "still", "0000.png"), "-c:v", "libwebp", "-quality", "86", join(OUT, `${slug}.webp`)]);
   ff(["-i", join(TMP, "still", "0000.png"), "-vf", "scale=960:-2:flags=lanczos", "-c:v", "libwebp", "-quality", "84", join(OUT, `${slug}-sm.webp`)]);
 
-  // loop: 1440 × 1066 at 30 fps; the phase never reaches 1, so the last frame leads straight into the first
-  const n = SECONDS * FPS;
+  // loop: 1440 × 1066 at 30 fps, the recording once plus the dissolve; the phase never reaches 1, so the last
+  // frame leads straight into the first
+  const n = Math.round(frames / (1 - WRAP));
   await shot(1440, 1066, Array.from({ length: n }, (_, i) => i / n), join(TMP, "loop"));
   const enc = (scale: string, crf: number, out: string) =>
     ff(["-framerate", String(FPS), "-i", join(TMP, "loop", "%04d.png"), "-vf", scale, "-c:v", "libx264", "-preset", "slow", "-crf", String(crf),
       "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", out]);
   enc("scale=1440:1066", 24, join(OUT, `${slug}-loop.mp4`));
   enc("scale=960:710:flags=lanczos", 25, join(OUT, `${slug}-loop-sm.mp4`));
-  console.log(slug, "done");
+  console.log(slug, "done; data-start for the card video:", ((STILL_T[slug] ?? 0.3) * n / FPS).toFixed(2), "s");
 }
 await browser.close();
