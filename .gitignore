@@ -1,0 +1,17 @@
+# dependencies and builds
+node_modules/
+dist/
+
+# study material: captures and comparisons of the reference (large, not part of the site)
+.reanimate/
+tools/
+
+# local editor/agent config
+.claude/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
