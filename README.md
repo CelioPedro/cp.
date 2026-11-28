@@ -36,6 +36,7 @@ A intro toca uma vez por sessão do navegador. Para vê-la de novo, use o botão
 
 - **Busto:** silhueta gerada a partir de uma imagem licenciada do Designi (licença do Célio). Só a cabeça e o pescoço vêm da foto, e só o contorno; os ombros são desenhados.
 - **Projetos:** mockups gerados pelo `studio/` a partir das telas dos próprios sites; ícones do README do perfil do Célio no GitHub.
+- **Aparelhos dos mockups (CC BY 4.0):** "macbook pro M3 16 inch 2024" de jackbaeten e "Apple iPhone 15 Pro Black" de polyman Studio, ambos no Sketchfab; telas substituídas e MacBook escurecido. Links em `studio/README.md`. Marcas e desenho dos aparelhos são da Apple.
 - **Logos do anel:** Simple Icons (CC0). As marcas pertencem aos seus donos. O Java usa o símbolo do OpenJDK.
 - **Fontes:** Satoshi (Fontshare, licença gratuita) e JetBrains Mono (OFL).
 - **Ainda derivado da referência:** a estrutura, a coreografia e boa parte do código e dos estilos do hero. Vale reescrever ou adaptar mais antes de publicar.
