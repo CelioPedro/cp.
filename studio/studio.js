@@ -194,7 +194,7 @@ function pose(t) {
   const a = TAU * t;
   laptop.position.set(-0.5, 0, -0.3);
   laptop.rotation.y = 0.5 + Math.sin(a) * 0.012;
-  phone.position.set(1.42, 0.07 + Math.sin(a) * 0.03, 0.72);
+  phone.position.set(1.5, 0.07 + Math.sin(a) * 0.03, 0.98);
   phone.rotation.set(-0.05, Math.PI - 0.4 + Math.sin(a + 1.2) * 0.025, 0.035);
   pShadow.position.set(phone.position.x + 0.04, 0.004, phone.position.z + 0.04);
   pShadow.scale.setScalar(1 - Math.sin(a) * 0.05);
