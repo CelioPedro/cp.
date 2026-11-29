@@ -231,15 +231,58 @@
   background: var(--night-edge);
   border-color: var(--canvas);
 }
-/* the portrait: the photo redrawn as code characters (sections.js, asciiPortrait) */
-.ab-ascii {
+/* the portrait: an editorial photo (sections.js, aboutPortrait) */
+.ab-frame {
+  will-change: transform;
+}
+.ab-media {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  background: #0b0b0b;
+}
+.ab-photo {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+.ab-frame .hd {
+  z-index: 2;
+}
+.ab-frame::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--canvas);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.ab-frame.is-hover::after {
+  opacity: 1;
+}
+.ab-dims {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 10px);
+  z-index: 2;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: var(--t-label);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.ab-frame.is-hover .ab-dims {
+  opacity: 1;
 }
 .ab-coord {
   position: absolute;
+  z-index: 2;
   right: 12px;
   top: 10px;
   font-size: var(--t-label);

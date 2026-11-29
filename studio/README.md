@@ -6,7 +6,6 @@ Gera as imagens e os vídeos dos cards da seção Work: um MacBook Pro e um iPho
 |---|---|
 | `capture.ts` | Grava cada site no ar desde o carregamento (desktop 1440×900 e celular 390×844): a intro toca e depois a página rola suave. Usa o relógio virtual do capture.ts da skill reanimate, então cada quadro sai exato a 30 fps. Quadros em `.reanimate/studio/<projeto>/` |
 | `index.html`, `studio.js` | A cena 3D: carrega os modelos, põe os quadros gravados na tela de cada um, luz de estúdio e chão espelhado. Abra `http://localhost:5173/studio/?slug=pirate&play` para ver o loop rodando |
-| `portrait.py` | Prepara o retrato da seção About: recorta em 4:5, separa a pessoa do fundo (ou usa `--mask`), equilibra a luz e grava `public/about/portrait.png` |
 | `render.ts` | Renderiza cada projeto: imagem parada (`<slug>.webp`, `<slug>-sm.webp`) e o loop (`<slug>-loop.mp4`, `<slug>-loop-sm.mp4`) em `public/work/`. O loop toca a gravação uma vez e dissolve o fim no começo |
 
 ## Gerar de novo
