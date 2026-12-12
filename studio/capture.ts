@@ -13,6 +13,7 @@ const FFMPEG = process.env.FFMPEG || join(SKILL, "node_modules", "ffmpeg-static"
 
 // intro: how long the page plays before it scrolls; scroll: how long the scroll takes; depth: in viewport heights
 export const SITES = [
+  { slug: "ambar", url: "https://celiopedro.github.io/shooter/", intro: 1800, scroll: 6400, depth: 2.8 },
   { slug: "pirate", url: "https://www.thepiratemax.com.br/", intro: 1800, scroll: 7200, depth: 2.6 },
   { slug: "hipocrates", url: "https://celiopedro.github.io/Hip-crates/", intro: 4200, scroll: 4800, depth: 2.2 },
   { slug: "stickmind", url: "https://celiopedro.github.io/FrontStickMind/", intro: 4600, scroll: 4400, depth: 2.4 },

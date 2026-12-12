@@ -22,6 +22,8 @@ $s = "$HOME/.claude/skills/reanimate/scripts/node_modules"; $env:PW_MODULE = "$s
 
 Para um projeto só, passe o slug: `bun studio/capture.ts pirate` e `bun studio/render.ts pirate`. Para adicionar um projeto, inclua-o em `SITES` (capture.ts, com o tempo de intro, de rolagem e a profundidade) e em `SLUGS` e `STILL_T` (render.ts). A captura de um site leva cerca de 2 minutos por tamanho de tela.
 
+Se a porta 5173 estiver ocupada por outro projeto, rode o portfólio em outra porta e informe ao render: `npx vite --port 5174`, depois `$env:STUDIO_URL = "http://localhost:5174/studio/"` antes de `bun studio/render.ts`.
+
 ## Modelos 3D
 
 Os modelos não vão para o repositório (cerca de 20 MB). Baixe em GLB no Sketchfab (precisa de login) e salve em `.reanimate/models/` com estes nomes:
