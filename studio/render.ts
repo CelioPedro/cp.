@@ -10,10 +10,10 @@ const FFMPEG = process.env.FFMPEG || "ffmpeg";
 const { chromium } = await import(PW);
 
 const BASE = process.env.STUDIO_URL || "http://localhost:5173/studio/";
-const SLUGS = ["ambar", "pirate", "hipocrates", "stickmind"];
+const SLUGS = ["ambar", "tiutiu", "pirate", "hipocrates", "stickmind"];
 const FPS = 30, WRAP = 0.06; // WRAP: the studio's dissolve from the last recorded frame back to the first
 // loop phase used for each still: a moment where the intro has finished and the page looks its best
-const STILL_T: Record<string, number> = { ambar: 0.12, pirate: 0.12, hipocrates: 0.4, stickmind: 0.88 };
+const STILL_T: Record<string, number> = { ambar: 0.12, tiutiu: 0.585, pirate: 0.12, hipocrates: 0.4, stickmind: 0.88 };
 const ROOT = join(import.meta.dir, "..");
 const OUT = join(ROOT, "public", "work");
 const TMP = join(ROOT, ".reanimate", "studio", "_render");
