@@ -326,6 +326,12 @@
   color: var(--canvas);
   border-color: var(--canvas);
 }
+.wk-repo--private,
+.wk-repo--private:hover {
+  color: var(--fg-2);
+  border-color: transparent;
+  cursor: default;
+}
 
 /* phones and narrow tablets: media on top, text below, no side switching */
 @media (max-width: 900px) {
