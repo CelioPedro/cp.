@@ -219,8 +219,17 @@ export class Stage {
         uTime: { value: 0 }, uRes: { value: new THREE.Vector2() }, uFade: { value: 1 }, uTypeShift: { value: new THREE.Vector2() },
         uWipe: { value: new THREE.Vector3() }, uRing: { value: 3 },
         cCanvas: { value: color("#ededed") }, cInk: { value: color("#0b0b0b") }, cLav: { value: color("#a3a3a3") },
+        tPhoto: { value: null }, uPhotoOn: { value: 0 }, uPhotoRect: { value: new THREE.Vector4() },
       },
     });
+    // the colour portrait the silhouette was cut from, shown through it while it glitches (loaded after the stage is up)
+    new THREE.TextureLoader().loadAsync(env.touch ? "/stage/portrait-sm.webp" : "/stage/portrait.webp").then((t) => {
+      t.minFilter = t.magFilter = THREE.LinearFilter;
+      t.generateMipmaps = false;
+      t.colorSpace = THREE.NoColorSpace;
+      this.compMat.uniforms.tPhoto.value = t;
+      this.compMat.uniforms.uPhotoOn.value = 1;
+    }, () => {});
     if (this.fold) this.compMat.defines.MASK_IN_ALPHA = "";
     if (env.touch) this.compMat.defines.TYPE_TOP_DOWN = "";
     const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.compMat);
@@ -609,6 +618,10 @@ export class Stage {
     cu.uTypeShift.value.set(this.typeShift, 0);
     cu.uWipe.value.set(this.wipe.x * this.dpr, (this.HR - this.wipe.y) * this.dpr, this.wipe.r * this.dpr);
     cu.uRing.value = Math.max(2, 2.5 * this.dpr);
+    if (cu.uGlitch.value > 0) {
+      const a = this.silPoint(0, 0), b = this.silPoint(1, 1);
+      cu.uPhotoRect.value.set(a.x * this.dpr, (this.HR - a.y) * this.dpr, (b.x - a.x) * this.dpr, (b.y - a.y) * this.dpr);
+    }
     const r = this.renderer;
     r.setRenderTarget(this.rtScene);
     r.render(this.scene, this.camera);

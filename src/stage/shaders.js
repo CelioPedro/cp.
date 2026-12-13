@@ -55,8 +55,10 @@ export const silFrag = `
 uniform sampler2D uSdf; uniform vec3 uColor; uniform float uSoft; uniform float uA; uniform float uMask;
 varying vec2 vUv;
 void main(){
-  float ex = max(0.07 - vUv.x, 0.0) + max(vUv.x - 0.93, 0.0);
-  vec2 uv = vec2(clamp(vUv.x, 0.07, 0.93), max(vUv.y + ex * 0.85 + ex * ex * 2.6, 0.06));
+  // below the picture the torso keeps flaring at the slope of its sides (about the body's centre, x 0.55)
+  float x = 0.55 + (vUv.x - 0.55) / (1.0 + max(0.06 - vUv.y, 0.0) * 0.6);
+  float ex = max(0.07 - x, 0.0) + max(x - 0.93, 0.0);
+  vec2 uv = vec2(clamp(x, 0.07, 0.93), max(vUv.y + ex * 0.85 + ex * ex * 2.6, 0.06));
   float d = texture2D(uSdf, uv).r;
   float a = smoothstep(0.5 - uSoft, 0.5 + uSoft, d) * uA;
   if (a < 0.02) discard;
@@ -110,9 +112,12 @@ void main(){
   gl_FragColor = vec4(vec3(0.75, 0.75, 0.77), a);
 }`;
 
-// final composite: glitch bands, type inverted against the silhouette mask, the circular wipe to the light side, grain
+// final composite: glitch bands, type inverted against the silhouette mask, the circular wipe to the light side, grain.
+// While it glitches, the colour portrait the silhouette was cut from shows through it, in the shifted bands and on some
+// whole frames, with its colour channels pulled apart.
 export const compFrag = `
 uniform sampler2D tScene; uniform sampler2D tMask; uniform sampler2D tType;
+uniform sampler2D tPhoto; uniform float uPhotoOn; uniform vec4 uPhotoRect;
 uniform float uInvert; uniform float uGlitch; uniform float uTime; uniform vec2 uRes; uniform float uFade; uniform vec2 uTypeShift;
 uniform vec3 cCanvas; uniform vec3 cInk; uniform vec3 cLav; uniform vec3 uWipe; uniform float uRing;
 varying vec2 vUv;
@@ -120,10 +125,11 @@ float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 void main(){
   vec2 uv = vUv;
   float fr = floor(uTime * 30.0);
+  float on = 0.0;
   if (uGlitch > 0.001) {
     float band = floor(uv.y * 16.0 + h(vec2(fr, 1.0)) * 3.0);
     float r = h(vec2(band, fr));
-    float on = step(1.0 - 0.6 * uGlitch, r);
+    on = step(1.0 - 0.6 * uGlitch, r);
     uv.x += on * (h(vec2(band + 7.0, fr)) - 0.5) * 0.18 * uGlitch;
   }
 #ifdef MASK_IN_ALPHA
@@ -146,6 +152,20 @@ void main(){
   float iv = max(uInvert, 1.0 - smoothstep(uWipe.z - 1.5, uWipe.z + 1.5, d));
   vec3 inv = mix(cCanvas, cInk, smoothstep(0.02, 0.88, L));
   col = mix(col, inv, iv);
+  float w = 0.0;
+  if (uPhotoOn > 0.5 && uGlitch > 0.001) {
+    // silhouette picture fractions → portrait uv (the map the bust build printed; tools/build_bust.py, kept locally)
+    vec2 p = uv * uRes;
+    vec2 f = vec2((p.x - uPhotoRect.x) / uPhotoRect.z, (uPhotoRect.y - p.y) / uPhotoRect.w);
+    vec2 q = vec2(f.x * 1.00501 - 0.06784, 1.0 - (f.y * 0.80512 + 0.15772));
+    float inb = step(0.0, q.x) * step(q.x, 1.0) * step(0.0, q.y) * step(q.y, 1.0);
+    float sp = 0.006 + 0.012 * h(vec2(fr, 9.0));
+    vec3 ph = vec3(texture2D(tPhoto, q + vec2(sp, 0.0)).r, texture2D(tPhoto, q).g, texture2D(tPhoto, q - vec2(sp, 0.0)).b);
+    float flash = step(0.5, h(vec2(fr, 5.0)));
+    w = max(on, flash) * inb * smoothstep(0.3, 0.7, m) * (1.0 - iv);
+    col = mix(col, ph, w);
+  }
+  m *= 1.0 - w; // over the portrait the type reads light, as on the dark side
   vec3 tA = mix(cCanvas, cInk, m);
   vec3 tB = mix(cInk, cCanvas, m);
   vec3 tc = mix(tA, tB, iv);
