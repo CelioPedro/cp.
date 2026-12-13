@@ -1,9 +1,9 @@
 // The opening intro, made in code (it replaces the reference's video film). 5.6 s in two acts:
 //   1. HELLO (0–1.85 s): guides draw in, a text box pops with a blinking caret, fills, the frame flips to the light
 //      side and H-E-L-L-O fills letter by letter, then glitches out.
-//   2. The stage plays the hero's own story on its own (1.85–5.6 s): I'M CÉLIO PEDRO scrambles in, NEXT GEN
-//      DEVELOPER rises as the bust moves aside, the light side opens from the head and UI/UX DESIGNER comes up.
-// At 5.6 s the frame goes flat and a selection box opens onto the hero.
+//   2. The stage plays the hero's own story on its own (1.85–5.6 s): NEXT GEN DEVELOPER rises as the bust moves
+//      aside, the light side opens from the head and UI/UX DESIGNER comes up.
+// At 5.6 s the frame goes flat and a selection box opens onto the hero, where I'M CÉLIO PEDRO scrambles in.
 import { env, gsap, lockScroll, FILM_END } from "./core.js";
 import { setFilmTime, glideFrom } from "./hud.js";
 
@@ -99,13 +99,15 @@ function hello(tl) {
 function story(tl, director) {
   const drive = { p: 0 };
   const t0 = HELLO_END;
+  // the name is left out here: the hero it hands back to opens on I'M CÉLIO PEDRO
+  drive.p = 0.04;
   tl.add(() => {
     director.intro(true);
-    director.drive(0);
-    director.enterHero();
+    director.drive(0.04);
+    director.stage.glitch(0.2);
   }, t0)
-    .to(drive, { p: 0.3, duration: 1.5, ease: "power2.inOut", onUpdate: () => director.drive(drive.p) }, t0 + 1.25)
-    .to(drive, { p: 0.6, duration: 0.75, ease: "power2.inOut", onUpdate: () => director.drive(drive.p) }, t0 + 2.85)
+    .to(drive, { p: 0.3, duration: 1.4, ease: "power2.inOut", onUpdate: () => director.drive(drive.p) }, t0 + 0.05)
+    .to(drive, { p: 0.6, duration: 0.9, ease: "power2.inOut", onUpdate: () => director.drive(drive.p) }, t0 + 2.15)
     .add(() => director.stage.glitch(0.14, 0.8), FILM_END - 0.14);
 }
 
