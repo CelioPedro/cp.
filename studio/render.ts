@@ -10,10 +10,10 @@ const FFMPEG = process.env.FFMPEG || "ffmpeg";
 const { chromium } = await import(PW);
 
 const BASE = process.env.STUDIO_URL || "http://localhost:5173/studio/";
-const SLUGS = ["ambar", "tiutiu", "pirate", "hipocrates", "stickmind"];
-const FPS = 30, WRAP = 0.06; // WRAP: the studio's dissolve from the last recorded frame back to the first
+const SLUGS = ["ambar", "tiutiu", "pirate", "hipocrates", "stickmind", "globalreuse"];
+const FPS = 30, WRAP = 19; // WRAP: frames the studio takes to dissolve from the last recorded frame back to the first
 // loop phase used for each still: a moment where the intro has finished and the page looks its best
-const STILL_T: Record<string, number> = { ambar: 0.12, tiutiu: 0.585, pirate: 0.12, hipocrates: 0.4, stickmind: 0.88 };
+const STILL_T: Record<string, number> = { ambar: 0.12, tiutiu: 0.585, pirate: 0.12, hipocrates: 0.4, stickmind: 0.88, globalreuse: 0.724 };
 const ROOT = join(import.meta.dir, "..");
 const OUT = join(ROOT, "public", "work");
 const TMP = join(ROOT, ".reanimate", "studio", "_render");
@@ -26,12 +26,12 @@ const ff = (args: string[]) => {
 const browser = await chromium.launch({ args: ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist"] });
 for (const slug of SLUGS.filter((s) => !process.argv[2] || s === process.argv[2])) {
   const frames = readdirSync(join(ROOT, ".reanimate", "studio", slug, "desktop")).length;
-  const shot = async (w: number, h: number, ts: number[], dir: string) => {
+  const shot = async (w: number, h: number, ts: number[], dir: string, first = 0, step = 1) => {
     const page = await browser.newPage({ viewport: { width: w, height: h } });
     await page.goto(`${BASE}?slug=${slug}&w=${w}&h=${h}&frames=${frames}`);
     await page.waitForFunction(() => (window as any).studio, null, { timeout: 180000 }); // the device models load first
     await page.evaluate(() => (window as any).studio.ready);
-    for (let i = 0; i < ts.length; i++) {
+    for (let i = first; i < ts.length; i += step) {
       await page.evaluate((t) => (window as any).studio.render(t), ts[i]);
       await page.locator("canvas").screenshot({ path: join(dir, `${String(i).padStart(4, "0")}.png`) });
     }
@@ -48,8 +48,9 @@ for (const slug of SLUGS.filter((s) => !process.argv[2] || s === process.argv[2]
 
   // loop: 1440 × 1066 at 30 fps, the recording once plus the dissolve; the phase never reaches 1, so the last
   // frame leads straight into the first
-  const n = Math.round(frames / (1 - WRAP));
-  await shot(1440, 1066, Array.from({ length: n }, (_, i) => i / n), join(TMP, "loop"));
+  const n = frames + WRAP;
+  const ts = Array.from({ length: n }, (_, i) => i / n), TABS = 3; // the tabs share the frames between them
+  await Promise.all(Array.from({ length: TABS }, (_, k) => shot(1440, 1066, ts, join(TMP, "loop"), k, TABS)));
   const enc = (scale: string, crf: number, out: string) =>
     ff(["-framerate", String(FPS), "-i", join(TMP, "loop", "%04d.png"), "-vf", scale, "-c:v", "libx264", "-preset", "slow", "-crf", String(crf),
       "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", out]);

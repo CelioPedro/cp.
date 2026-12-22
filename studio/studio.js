@@ -16,7 +16,7 @@ const N = +q.get("frames") || 301; // recorded frames
 const SS = +q.get("ss") || 2; // supersampling
 const FRAMES = `/.reanimate/studio/${SLUG}`;
 const TAU = Math.PI * 2;
-const WRAP = 0.06; // share of the loop spent dissolving the last frames into the first
+const WRAP = 19 / (N + 19); // share of the loop spent dissolving the last frame into the first (19 frames, as in render.ts)
 
 const canvas = document.getElementById("c");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
