@@ -100,14 +100,24 @@ export function initWork() {
   const playLoop = (c, on) => {
     const v = c.loop;
     if (!v || env.reduced) return;
+    c.playing = on;
     if (on) {
-      if (!v.src) {
-        v.src = (small && v.dataset.srcSm) || v.dataset.src;
+      if (!c.asked) {
+        c.asked = true;
+        const url = (small && v.dataset.srcSm) || v.dataset.src;
         // start on the frame the still shows, so the fade from still to video has no jump
         v.addEventListener("loadedmetadata", () => (v.currentTime = parseFloat(v.dataset.start) || 0), { once: true });
         v.addEventListener("playing", () => v.classList.add("is-on"), { once: true });
-      }
-      if (v.paused) v.play().catch(() => {});
+        // Cloudflare Pages ignores Range requests, which leaves a streamed video unable to seek: play it from memory
+        fetch(url)
+          .then((r) => (r.ok ? r.blob() : Promise.reject(r.status)))
+          .then((b) => URL.createObjectURL(b))
+          .catch(() => url)
+          .then((src) => {
+            v.src = src;
+            if (c.playing) v.play().catch(() => {});
+          });
+      } else if (v.src && v.paused) v.play().catch(() => {});
     } else if (!v.paused) v.pause();
   };
 
