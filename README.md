@@ -10,7 +10,7 @@ npm run dev
 ```
 
 Abra http://localhost:5173/ para ver com a intro, ou http://localhost:5173/?nointro para ir direto ao hero.
-A intro toca uma vez por sessão do navegador. Para vê-la de novo, use o botão "Replay intro" ou abra uma aba anônima.
+A intro toca uma vez por sessão do navegador. Para vê-la de novo, use "Intro" na barra do topo (no computador) ou abra uma aba anônima.
 
 ## Estrutura
 
