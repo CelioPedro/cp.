@@ -1,0 +1,160 @@
+/* The phone menu (menu.js): a full-screen index between the page and the nav bar, whose Menu button becomes Close. */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--canvas);
+  visibility: hidden;
+  transition: visibility 0s 0.42s;
+}
+.menu[hidden] {
+  display: none;
+}
+.menu-bg {
+  position: fixed;
+  inset: 0;
+  background: var(--night-edge);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform 0.42s var(--ease);
+}
+.menu-inner {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: calc(var(--frame) + 76px + env(safe-area-inset-top, 0px)) calc(var(--m) + 4px)
+    calc(var(--frame) + 20px + env(safe-area-inset-bottom, 0px));
+  opacity: 0;
+  transition: opacity 0.15s linear;
+}
+.menu-label {
+  margin: 0;
+  color: var(--mute-2);
+  font-size: var(--t-label);
+}
+.menu-links {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+}
+.menu-links li {
+  border-top: 1px solid var(--line);
+}
+.menu-links a,
+.menu-links button {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  width: 100%;
+  padding: 15px 0 13px;
+  text-align: left;
+}
+.menu-links span {
+  flex: none;
+  color: var(--mute-2);
+  font-size: var(--t-label);
+}
+.menu-links b {
+  font-weight: 900;
+  font-size: clamp(36px, 12vw, 64px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+.menu-links button b {
+  font-size: clamp(22px, 6.6vw, 36px);
+  letter-spacing: -0.03em;
+}
+.menu-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  color: var(--fg-2);
+  font-size: var(--t-label);
+}
+.menu-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+html.menu-open .menu {
+  visibility: visible;
+  transition-delay: 0s;
+}
+html.menu-open .menu-bg {
+  transform: none;
+  transition-duration: 0.6s;
+}
+html.menu-open .menu-inner {
+  opacity: 1;
+  transition: opacity 0.35s linear 0.12s;
+}
+html.menu-open .menu-links li {
+  animation: menu-rise 0.7s var(--ease) both;
+}
+html.menu-open .menu-links li:nth-child(2) {
+  animation-delay: 0.04s;
+}
+html.menu-open .menu-links li:nth-child(3) {
+  animation-delay: 0.08s;
+}
+html.menu-open .menu-links li:nth-child(4) {
+  animation-delay: 0.12s;
+}
+html.menu-open .menu-links li:nth-child(5) {
+  animation-delay: 0.16s;
+}
+@keyframes menu-rise {
+  from {
+    transform: translateY(26px);
+  }
+}
+/* the bar over the panel: plain light text whatever is behind the page, and the burger turns into a cross */
+html.menu-open .nav.nav {
+  color: var(--canvas);
+  mix-blend-mode: normal;
+  filter: none;
+}
+html.menu-open .nav-burger i:first-child {
+  top: 3.25px;
+  transform: rotate(45deg);
+}
+html.menu-open .nav-burger i:last-child {
+  top: 3.25px;
+  transform: rotate(-45deg);
+}
+/* a phone on its side: smaller rows, and the panel scrolls */
+@media (max-height: 500px) {
+  .menu-links a,
+  .menu-links button {
+    padding: 9px 0 7px;
+  }
+  .menu-links a b {
+    font-size: 30px;
+  }
+  .menu-links button b {
+    font-size: 22px;
+  }
+  /* the rows pass under the bar as the panel scrolls */
+  html.menu-open .nav.nav {
+    padding-bottom: 12px;
+    background: var(--night-edge);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menu-bg,
+  .menu-inner,
+  html.menu-open :is(.menu-bg, .menu-inner) {
+    transition: none;
+  }
+  html.menu-open .menu-links li {
+    animation: none;
+  }
+}

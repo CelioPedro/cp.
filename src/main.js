@@ -5,11 +5,13 @@ import "./hero.css";
 import "./intro.css";
 import "./work.css";
 import "./sections.css";
+import "./menu.css";
 import { env, startScroll, lockScroll, scrollToY, ScrollTrigger } from "./core.js";
 import { startHud, measureChapters } from "./hud.js";
 import { playIntro } from "./intro.js";
 import { initSound } from "./sound.js";
 import { trueFocus, letterSwap, magnetic, buttonFill, cursor, navLinks, navAutoHide } from "./ui.js";
+import { initMenu } from "./menu.js";
 import { initWork } from "./work.js";
 import { initSections } from "./sections.js";
 
@@ -25,6 +27,7 @@ async function boot() {
   navAutoHide();
   cursor();
   initSound();
+  initMenu();
   if (root.classList.contains("intro-pending")) lockScroll(true);
 
   const fonts = Promise.all([
