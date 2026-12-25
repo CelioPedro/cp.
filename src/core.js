@@ -86,10 +86,8 @@ export function startScroll() {
       wheelMultiplier: 1,
       anchors: false,
       autoRaf: false,
-      syncTouch: env.touch,
-      syncTouchLerp: 0.085,
-      touchInertiaExponent: 1,
-      touchMultiplier: 1,
+      // touch keeps the phone's own scrolling: driving it from here loses the flick's momentum and stutters with the stage
+      syncTouch: false,
       virtualScroll: (e) => {
         if (e.event.type !== "wheel" || e.event.ctrlKey) return true;
         // a fast wheel can't run more than three quarters of a screen ahead of the page

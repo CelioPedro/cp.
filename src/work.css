@@ -366,6 +366,10 @@
   .wk-desc {
     display: none;
   }
+  /* a shorter hold: on a phone a long one feels like the page is stuck */
+  .wk-item + .wk-item {
+    margin-top: calc(20 * var(--vh));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

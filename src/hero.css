@@ -1736,7 +1736,7 @@ html.rm .hs-bars i {
     display: none;
   }
   #identity {
-    --hero-run: calc(215 * var(--vh));
+    --hero-run: calc(160 * var(--vh));
   }
   .hero-sub {
     flex-direction: column;
