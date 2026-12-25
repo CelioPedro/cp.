@@ -12,6 +12,7 @@ import { playIntro } from "./intro.js";
 import { initSound } from "./sound.js";
 import { trueFocus, letterSwap, magnetic, buttonFill, cursor, navLinks, navAutoHide } from "./ui.js";
 import { initMenu } from "./menu.js";
+import { startConsent, trackWhatsApp } from "./consent.js";
 import { initWork } from "./work.js";
 import { initSections } from "./sections.js";
 
@@ -28,6 +29,7 @@ async function boot() {
   cursor();
   initSound();
   initMenu();
+  trackWhatsApp();
   if (root.classList.contains("intro-pending")) lockScroll(true);
 
   const fonts = Promise.all([
@@ -79,6 +81,7 @@ async function boot() {
   root.classList.add("hero-in");
   ScrollTrigger.refresh();
   measureChapters();
+  startConsent();
 
   // "Replay intro": back to the top and play it again
   let replaying = false;
@@ -103,4 +106,5 @@ boot().catch((e) => {
   root.classList.remove("intro-pending", "intro-run", "hud-film");
   root.classList.add("intro-done", "hero-in", "rm");
   lockScroll(false);
+  startConsent();
 });

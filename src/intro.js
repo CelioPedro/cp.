@@ -6,6 +6,7 @@
 // At 5.6 s the frame goes flat and a selection box opens onto the hero, where EU SOU CÉLIO PEDRO scrambles in.
 import { env, gsap, lockScroll, FILM_END } from "./core.js";
 import { setFilmTime, glideFrom } from "./hud.js";
+import { track } from "./consent.js";
 
 const SEEN = "cp-intro-seen";
 const HELLO_END = 1.85;
@@ -143,6 +144,7 @@ export function playIntro(directorReady, { replay = false } = {}) {
       if (stopped) return;
       stopped = true;
       stopInputs();
+      if (skipped) track("intro_skip");
       tl.pause();
       const t = Math.min(clock.t, FILM_END);
       markSeen();

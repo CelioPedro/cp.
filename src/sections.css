@@ -415,7 +415,7 @@
 }
 .ft {
   display: grid;
-  grid-template-columns: repeat(4, auto);
+  grid-template-columns: repeat(5, auto);
   justify-content: space-between;
   align-items: center;
   gap: 12px 24px;
@@ -429,12 +429,27 @@
   color: var(--canvas);
   font-variant-numeric: tabular-nums;
 }
+.ft-priv,
 .ft-top {
   color: var(--fg-2);
   transition: color 0.3s;
 }
+.ft-priv:hover,
 .ft-top:hover {
   color: var(--canvas);
+}
+
+/* no room for a fifth item in the row: it hangs under "Voltar ao topo", in the footer's own padding */
+@media (min-width: 901px) and (max-width: 1439px) {
+  .ft {
+    position: relative;
+    grid-template-columns: repeat(4, auto);
+  }
+  .ft-priv {
+    position: absolute;
+    top: 58px;
+    right: calc(var(--m) + 18px);
+  }
 }
 
 /* ── phones and narrow tablets ── */
@@ -478,6 +493,10 @@
   }
   .ft-made {
     display: none;
+  }
+  /* the free cell beside "Voltar ao topo" */
+  .ft-priv {
+    order: 1;
   }
 }
 

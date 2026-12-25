@@ -28,6 +28,8 @@ A intro toca uma vez por sessão do navegador. Para vê-la de novo, use "Intro" 
 | `src/sections.js`, `src/sections.css` | Seções 05–08: manifesto (preenche palavra por palavra), services, about (retrato editorial com revelação e inclinação no hover, faixa de stacks) e contact com rodapé |
 | `src/ui.js` | Cursor, foco nos subtítulos, troca de letras, botões magnéticos, menu que se esconde |
 | `src/menu.js`, `src/menu.css` | Menu de tela cheia do celular |
+| `src/consent.js`, `src/consent.css` | Aviso de cookies, Google Tag Manager (só depois do aceite) e eventos `whatsapp_click` (`posicao`) e `intro_skip` no `dataLayer` |
+| `privacidade/index.html`, `src/privacy.js`, `src/privacy.css` | Página de privacidade, onde dá para mudar a escolha |
 | `src/hero.css`, `src/intro.css` | Estilos |
 | `public/work/` | Mockups dos projetos (imagem parada e loop em vídeo) e ícones |
 | `studio/` | Estúdio que gera esses mockups em 3D a partir dos sites no ar (veja `studio/README.md`) |
