@@ -22,9 +22,9 @@ function sync() {
   root.classList.toggle("sound-on", sound.on);
   document.querySelectorAll(".sound-toggle").forEach((b) => {
     b.setAttribute("aria-pressed", String(sound.on));
-    b.setAttribute("aria-label", sound.on ? "Sound on. Turn sound off" : "Sound off. Turn sound on");
+    b.setAttribute("aria-label", sound.on ? "Som ligado. Desligar o som" : "Som desligado. Ligar o som");
     const l = b.querySelector(".hs-label");
-    if (l) l.textContent = sound.on ? "Sound on" : "Sound off";
+    if (l) l.textContent = sound.on ? "Com som" : "Sem som";
   });
 }
 

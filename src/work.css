@@ -59,8 +59,9 @@
 .split-line {
   display: block;
   overflow: hidden;
-  padding: 0.2em 0 0.06em;
-  margin: -0.2em 0 -0.06em;
+  /* room for accents above and the cedilla below */
+  padding: 0.24em 0 0.22em;
+  margin: -0.24em 0 -0.22em;
 }
 .split-ch {
   display: inline-block;

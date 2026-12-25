@@ -16,7 +16,7 @@ function header(section) {
   if (env.reduced) return;
   const split = SplitText.create(title, { type: "lines,chars", linesClass: "split-line", charsClass: "split-ch" });
   const hide = () => {
-    gsap.set(split.chars, { yPercent: 115 });
+    gsap.set(split.chars, { yPercent: 140 });
     gsap.set([eyebrow, intro, ...index], { opacity: 0, y: 18 });
   };
   const show = () =>

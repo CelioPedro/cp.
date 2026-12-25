@@ -1028,7 +1028,7 @@ html.intro-pending .intro-film {
 .intro-dims2 {
   position: absolute;
   left: 31%;
-  top: 93%;
+  top: 100%;
   background: var(--ink);
   color: var(--canvas);
   padding: 2px 6px;
@@ -2280,7 +2280,7 @@ html.dg-defer .stage-fallback {
 .hello-svg text {
   font-family: var(--f-display);
   font-weight: 900;
-  font-size: 218px;
+  font-size: 375px;
   letter-spacing: -4px;
 }
 .hello-svg tspan {
@@ -2302,7 +2302,7 @@ html.dg-defer .stage-fallback {
   width: 2.1%;
   aspect-ratio: 1;
   background: var(--lavender);
-  left: 77%;
-  bottom: 13%;
+  left: 78.5%;
+  bottom: 4.2%;
   transform: scale(0);
 }

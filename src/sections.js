@@ -14,7 +14,7 @@ function titleReveal(box) {
   if (!title || env.reduced) return;
   const split = SplitText.create(title, { type: "lines,chars", linesClass: "split-line", charsClass: "split-ch" });
   const extra = Array.from(box.querySelectorAll(".eyebrow, .sec-intro, .ct-row"));
-  const hide = () => (gsap.set(split.chars, { yPercent: 115 }), gsap.set(extra, { opacity: 0, y: 18 }));
+  const hide = () => (gsap.set(split.chars, { yPercent: 140 }), gsap.set(extra, { opacity: 0, y: 18 }));
   let tl = null;
   hide();
   ScrollTrigger.create({

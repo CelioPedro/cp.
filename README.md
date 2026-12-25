@@ -10,7 +10,7 @@ npm run dev
 ```
 
 Abra http://localhost:5173/ para ver com a intro, ou http://localhost:5173/?nointro para ir direto ao hero.
-A intro toca uma vez por sessão do navegador. Para vê-la de novo, use "Intro" na barra do topo (no computador) ou abra uma aba anônima.
+A intro toca uma vez por sessão do navegador. Para vê-la de novo, use "Intro" na barra do topo (no celular, "Rever a intro" no menu) ou abra uma aba anônima.
 
 ## Estrutura
 
@@ -18,7 +18,7 @@ A intro toca uma vez por sessão do navegador. Para vê-la de novo, use "Intro" 
 |---|---|
 | `index.html` | Marcação do hero (nav, HUD, intro, palco, textos, botões) |
 | `src/main.js` | Ordem de inicialização: intro → fontes → palco 3D → interface |
-| `src/intro.js` | Intro em código: ato HELLO e ato do palco, depois a caixa que revela o hero |
+| `src/intro.js` | Intro em código: ato OLÁ e ato do palco, depois a caixa que revela o hero |
 | `src/core.js` | Ticker único (GSAP), rolagem suave (Lenis), utilidades |
 | `src/hud.js` | Timecode, barra e capítulo do HUD |
 | `src/stage/` | Cena WebGL: busto, anel de stacks, tipografia e coreografia da rolagem |
@@ -27,6 +27,7 @@ A intro toca uma vez por sessão do navegador. Para vê-la de novo, use "Intro" 
 | `src/work.js`, `src/work.css` | Seção 04 · Selected work: cards empilhados, revelação na rolagem, inclinação no hover |
 | `src/sections.js`, `src/sections.css` | Seções 05–08: manifesto (preenche palavra por palavra), services, about (retrato editorial com revelação e inclinação no hover, faixa de stacks) e contact com rodapé |
 | `src/ui.js` | Cursor, foco nos subtítulos, troca de letras, botões magnéticos, menu que se esconde |
+| `src/menu.js`, `src/menu.css` | Menu de tela cheia do celular |
 | `src/hero.css`, `src/intro.css` | Estilos |
 | `public/work/` | Mockups dos projetos (imagem parada e loop em vídeo) e ícones |
 | `studio/` | Estúdio que gera esses mockups em 3D a partir dos sites no ar (veja `studio/README.md`) |

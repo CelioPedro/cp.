@@ -9,7 +9,7 @@ const tcEl = $(".hud-tc"), barEl = $(".hud-bar i"), numEl = $(".hud-chapter-num"
 let chapters = [], workTop = innerHeight;
 let filmTime = null; // set while the film plays: the HUD follows the film
 let ease = null; // a short glide from the film's time to the scroll's time after the film
-let override = null; // the stage names its own sub-chapter (03 DISCIPLINE)
+let override = null; // the stage names its own sub-chapter (03 DISCIPLINA)
 let shown = "";
 
 export function measureChapters() {
@@ -63,12 +63,12 @@ function hudTime(y) {
   return scrollTime(y);
 }
 function hudChapter(y) {
-  if (filmTime !== null) return { num: "01", name: "HELLO" };
+  if (filmTime !== null) return { num: "01", name: "OLÁ" };
   const mid = y + view.h * 0.5;
   let cur = chapters[0];
   for (const c of chapters) if (mid >= c.top) cur = c;
   if (override && cur && cur.el.id === "identity") return override;
-  return cur ? { num: cur.num, name: cur.name } : { num: "01", name: "HELLO" };
+  return cur ? { num: cur.num, name: cur.name } : { num: "01", name: "OLÁ" };
 }
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/<>*+";

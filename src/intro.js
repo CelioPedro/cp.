@@ -1,9 +1,9 @@
 // The opening intro, made in code (it replaces the reference's video film). 5.6 s in two acts:
-//   1. HELLO (0–1.85 s): guides draw in, a text box pops with a blinking caret, fills, the frame flips to the light
-//      side and H-E-L-L-O fills letter by letter, then glitches out.
-//   2. The stage plays the hero's own story on its own (1.85–5.6 s): NEXT GEN DEVELOPER rises as the bust moves
-//      aside, the light side opens from the head and UI/UX DESIGNER comes up.
-// At 5.6 s the frame goes flat and a selection box opens onto the hero, where I'M CÉLIO PEDRO scrambles in.
+//   1. OLÁ (0–1.85 s): guides draw in, a text box pops with a blinking caret, fills, the frame flips to the light
+//      side and O-L-Á fills letter by letter, then glitches out.
+//   2. The stage plays the hero's own story on its own (1.85–5.6 s): DESENVOLVEDOR WEB E MOBILE rises as the bust moves
+//      aside, the light side opens from the head and DESIGNER UI/UX comes up.
+// At 5.6 s the frame goes flat and a selection box opens onto the hero, where EU SOU CÉLIO PEDRO scrambles in.
 import { env, gsap, lockScroll, FILM_END } from "./core.js";
 import { setFilmTime, glideFrom } from "./hud.js";
 
@@ -87,9 +87,7 @@ function hello(tl) {
     .set(word, { opacity: 1 }, 0.92)
     .add(() => letters[0].classList.add("is-half"), 0.92)
     .add(() => (letters[0].classList.replace("is-half", "is-on"), letters[1].classList.add("is-on")), 1)
-    .add(() => letters[2].classList.add("is-on"), 1.06)
-    .add(() => letters[3].classList.add("is-on"), 1.12)
-    .add(() => letters[4].classList.add("is-on"), 1.2)
+    .add(() => letters[2].classList.add("is-on"), 1.12)
     .fromTo(dot, { scale: 0 }, { scale: 1, duration: 0.3, ease: "expo.out" }, 1.25)
     .add(() => glitchBands(word, { bands: 8, amp: 0.1, frames: 4 }), 1.72)
     .add(() => root.classList.remove("intro-hello-on"), HELLO_END);
@@ -99,7 +97,7 @@ function hello(tl) {
 function story(tl, director) {
   const drive = { p: 0 };
   const t0 = HELLO_END;
-  // the name is left out here: the hero it hands back to opens on I'M CÉLIO PEDRO
+  // the name is left out here: the hero it hands back to opens on EU SOU CÉLIO PEDRO
   drive.p = 0.04;
   tl.add(() => {
     director.intro(true);

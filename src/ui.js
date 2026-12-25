@@ -113,7 +113,7 @@ export function cursor() {
   let x = innerWidth / 2, y = innerHeight / 2, lx = x, ly = y, seen = false, mode = "", target = null, onTile = false, lastTag = "", moved = true, lastMove = 0, labelW = -1, lastDims = "", down = false;
   const box = { x: 0, y: 0, w: 0, h: 0 };
   const labelFor = (el) =>
-    el.dataset.cursor || (el.classList.contains("sound-toggle") ? (root.classList.contains("sound-on") ? "Sound off" : "Sound on") : el.getAttribute("target") === "_blank" ? "Open" : "Go");
+    el.dataset.cursor || (el.classList.contains("sound-toggle") ? (root.classList.contains("sound-on") ? "Desligar som" : "Ligar som") : el.getAttribute("target") === "_blank" ? "Abrir" : "Ir");
   const modeFor = (el) => {
     if (el.hasAttribute("data-cursor-none")) return "";
     if (el.dataset.cursor) return "label";

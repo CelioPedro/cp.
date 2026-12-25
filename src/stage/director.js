@@ -23,26 +23,26 @@ function layout(st) {
   if (!portrait) {
     const name = type.fit(NAME, W * 0.72);
     const x = W * 0.134, base = H * 0.6;
-    const ng = Math.min(type.fit("NEXT GEN", W * 0.66), type.fit("DEVELOPER", W * 0.65));
-    const ad = type.fit("UI/UX DESIGNER", W * 0.85);
+    const ng = Math.min(type.fit("DESENVOLVEDOR", W * 0.8), type.fit("WEB E MOBILE", W * 0.74));
+    const ad = type.fit("DESIGNER UI/UX", W * 0.85);
     return {
       portrait,
       silId: silBox(st, 0.4885, 0.1, 0.6),
       silNext: silBox(st, 0.8, 0.5, 0.32),
       silDisc: silBox(st, 0.5375, 0.065, 0.72),
       idItems: [
-        { id: "im", text: "I’M", size: name * 0.2, x: x + name * 0.03, y: base - name * 0.83, mode: "fade", exit: "rise" },
+        { id: "im", text: "EU SOU", size: name * 0.2, x: x + name * 0.03, y: base - name * 0.83, mode: "fade", exit: "rise" },
         { id: "n1", text: NAME, size: name, x, y: base, mode: "scramble", exit: "rise", box: true, caption: `[ 02 / ${NAME} ]`, track: -0.012 },
       ],
       ngItems: [
-        { id: "g1", text: "NEXT GEN", size: ng, x: W * 0.05, y: H * 0.45, mode: "rise", exit: "rise", track: -0.012 },
-        { id: "g2", text: "DEVELOPER", size: ng, x: W * 0.16, y: H * 0.45 + ng * 0.78, mode: "rise", exit: "rise", period: true, track: -0.012 },
+        { id: "g1", text: "DESENVOLVEDOR", size: ng, x: W * 0.05, y: H * 0.45, mode: "rise", exit: "rise", track: -0.012 },
+        { id: "g2", text: "WEB E MOBILE", size: ng, x: W * 0.16, y: H * 0.45 + ng * 0.78, mode: "rise", exit: "rise", period: true, track: -0.012 },
       ],
-      adItems: [{ id: "a1", text: "UI/UX DESIGNER", size: ad, x: W * 0.075, y: H * 0.64, mode: "rise", track: -0.012 }],
+      adItems: [{ id: "a1", text: "DESIGNER UI/UX", size: ad, x: W * 0.075, y: H * 0.64, mode: "rise", track: -0.012 }],
     };
   }
   const n = Math.min(type.fit(FIRST, W * 0.8), type.fit(LAST, W * 0.84));
-  const f = Math.min(type.fit("NEXT GEN", W * 0.82), type.fit("DEVELOPER", W * 0.82));
+  const f = Math.min(type.fit("DESENVOLVEDOR", W * 0.82), type.fit("WEB E MOBILE", W * 0.82));
   const r = type.fit("DESIGNER", W * 0.84);
   const o = H * 0.43;
   return {
@@ -51,17 +51,17 @@ function layout(st) {
     silNext: silBox(st, 0.7, 0.62, 0.36 * asp),
     silDisc: silBox(st, 0.6, 0.28, 0.72 * asp),
     idItems: [
-      { id: "im", text: "I’M", size: n * 0.22, x: W * 0.08 + n * 0.03, y: o - n * 0.86, mode: "fade", exit: "rise" },
+      { id: "im", text: "EU SOU", size: n * 0.22, x: W * 0.08 + n * 0.03, y: o - n * 0.86, mode: "fade", exit: "rise" },
       { id: "n1", text: FIRST, size: n, x: W * 0.08, y: o, mode: "scramble", exit: "rise", track: -0.012 },
       { id: "n2", text: LAST, size: n, x: W * 0.08, y: o + n * 0.84, mode: "scramble", exit: "rise", track: -0.012 },
     ],
     ngItems: [
-      { id: "g1", text: "NEXT GEN", size: f, x: W * 0.07, y: H * 0.36, mode: "rise", exit: "rise", track: -0.012 },
-      { id: "g2", text: "DEVELOPER", size: f, x: W * 0.07, y: H * 0.36 + f * 0.84, mode: "rise", exit: "rise", period: true, track: -0.012 },
+      { id: "g1", text: "DESENVOLVEDOR", size: f, x: W * 0.07, y: H * 0.36, mode: "rise", exit: "rise", track: -0.012 },
+      { id: "g2", text: "WEB E MOBILE", size: f, x: W * 0.07, y: H * 0.36 + f * 0.84, mode: "rise", exit: "rise", period: true, track: -0.012 },
     ],
     adItems: [
-      { id: "a1", text: "UI/UX", size: r, x: W * 0.5, y: H * 0.52, align: "center", mode: "rise", track: -0.012 },
-      { id: "a2", text: "DESIGNER", size: r, x: W * 0.5, y: H * 0.52 + r * 0.84, align: "center", mode: "rise", track: -0.012 },
+      { id: "a1", text: "DESIGNER", size: r, x: W * 0.5, y: H * 0.52, align: "center", mode: "rise", track: -0.012 },
+      { id: "a2", text: "UI/UX", size: r, x: W * 0.5, y: H * 0.52 + r * 0.84, align: "center", mode: "rise", track: -0.012 },
     ],
   };
 }
@@ -182,7 +182,7 @@ export async function createDirector() {
     updateLight();
 
     const ch = p >= (rm ? 0.5 : 0.47) ? "03" : "";
-    if (ch !== chapter) (chapter = ch), setChapterOverride(ch ? { num: "03", name: "DISCIPLINE" } : null);
+    if (ch !== chapter) (chapter = ch), setChapterOverride(ch ? { num: "03", name: "DISCIPLINA" } : null);
     const dp = rm ? (p >= 0.5 ? 1 : 0) : range(p, 0.57, 1.063);
     heroUi.style.setProperty("--hp", p.toFixed(4));
     disc.style.setProperty("--dp", dp.toFixed(4));
